@@ -1,5 +1,7 @@
 # Amusewiki Docker Usage
 
+The default username is `amusewiki` and the password is `changeme`.
+
 ## docker-compose
 
 Clone the repo:
