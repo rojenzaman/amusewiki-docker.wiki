@@ -1,0 +1,64 @@
+# docker-compose
+
+Clone the repo:
+
+```bash
+git clone https://github.com/rojenzaman/amusewiki-docker
+```
+
+To use container with official packages, go to `package.amusewiki.org` directory:
+
+```bash
+cd amusewiki-docker/package
+```
+
+To use container with amusewiki git source and texlive-base, go to `texlive-base` directory:
+
+```bash
+cd amusewiki-docker/texlive-base
+```
+
+To use container with amusewiki git source and texlive-full, go to `texlive-full` directory:
+
+```bash
+cd amusewiki-docker/texlive-full
+```
+
+Create sqlite database and repo files for the amusewiki docker-compose stack (if you have please replace with them):
+
+```bash
+make setup-example-stack
+```
+
+The default domain is [amusewiki.localdomain](http://amusewiki.localdomain). To change it, edit this line in `lib/container.env`:
+
+```bash
+#POST_DOMAIN=localhost
+```
+
+Then build/pull and run:
+
+```bash
+# to build and run
+docker-compose up -d --build
+
+# to pull and run
+cp lib/testing.yml docker-compose.yml
+docker-compose up -d
+```
+
+# podman-compose (rootless)
+If you want to run under rootless podman, please execute the following instead of above:
+
+```bash
+make setup-example-rootless-podman-stack
+```
+
+```bash
+# to build and run:
+podman-compose up -d --build
+
+# to pull and run:
+cp lib/testing.yml docker-compose.yml
+podman-compose up -d
+```
