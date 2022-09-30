@@ -1,6 +1,7 @@
 # Amusewiki Docker Usage
 
-The default username is `amusewiki` and the password is `changeme`.
+ - The default username is: `amusewiki`
+ - The default password is: `changeme`
 
 ## docker-compose
 
@@ -67,4 +68,14 @@ The default domain is [amusewiki.localdomain](http://amusewiki.localdomain). To 
 
 ```bash
 #POST_DOMAIN=localhost
+```
+
+## Change Password
+
+To change default password, edit this line in `lib/container.env`:
+
+```bash
+#CHANGE_PASSWORD_BEFORE_RUN=true
+#AMW_USERNAME=amusewiki
+#AMW_PASSWORD=changeme
 ```
