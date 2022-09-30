@@ -34,12 +34,6 @@ Create sqlite database and repo files for the amusewiki docker-compose stack (if
 make setup-example-stack
 ```
 
-The default domain is [amusewiki.localdomain](http://amusewiki.localdomain). To change it, edit this line in `lib/container.env`:
-
-```bash
-#POST_DOMAIN=localhost
-```
-
 Then build/pull and run:
 
 ```bash
@@ -65,4 +59,12 @@ podman-compose up -d --build
 # to pull and run:
 cp lib/testing.yml docker-compose.yml
 podman-compose up -d
+```
+
+## Change Domain
+
+The default domain is [amusewiki.localdomain](http://amusewiki.localdomain). To change it, edit this line in `lib/container.env`:
+
+```bash
+#POST_DOMAIN=localhost
 ```
