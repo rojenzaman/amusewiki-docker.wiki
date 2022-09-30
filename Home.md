@@ -1,4 +1,6 @@
-# docker-compose
+# Amusewiki Docker Usage
+
+## docker-compose
 
 Clone the repo:
 
@@ -47,7 +49,7 @@ cp lib/testing.yml docker-compose.yml
 docker-compose up -d
 ```
 
-# podman-compose (rootless)
+## podman-compose (rootless)
 If you want to run under rootless podman, please execute the following instead of above:
 
 ```bash
