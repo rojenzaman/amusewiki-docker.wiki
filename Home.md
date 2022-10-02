@@ -1,7 +1,10 @@
 # Amusewiki Docker Usage
 
- - The default username is: `amusewiki`
- - The default password is: `changeme`
+ - The default username is: `amusewiki` (change)
+ - The default password is: `changeme` (change)
+ - The default domain is: [https://amusewiki.localdomain](https://amusewiki.localdomain)
+
+To change them, read: [Environment Variables](#environment-variables)
 
 ## Persistent Volume
 
@@ -110,3 +113,68 @@ If your container is running under Traefik, please set the variable `CONTAINER_I
 ```bash
 #CONTAINER_IS_BEHIND_HTTPS_TRAEFIK=true
 ```
+
+
+## Examples
+
+### NGINX Reverse Proxy
+
+
+```conf
+# the port to proxy is set to 8080, change it according to yourself
+
+server {
+	listen X.X.X.X:80;
+	#listen [XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX]:80;
+
+	server_name prod.org;
+        access_log /var/log/nginx/prod.org.log;
+        error_log  /var/log/nginx/prod.org.err.log;
+
+	server_tokens  off;
+        port_in_redirect off;
+
+	location / {
+		proxy_pass http://127.0.0.1:8080;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                proxy_set_header Upgrade           $http_upgrade;
+                proxy_set_header Connection        "upgrade";
+                proxy_set_header Host              $host;
+                proxy_set_header X-Real-IP         $remote_addr;
+                proxy_set_header X-Forwarded-Proto $scheme;
+                proxy_set_header X-Forwarded-Host  $host;
+                proxy_set_header X-Forwarded-Port  $server_port;
+	}
+}
+
+server {
+        listen X.X.X.X:443 ssl;
+	#listen [XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX]:443 ssl;
+
+        server_name prod.org;
+	access_log /var/log/nginx/prod.org.log;
+	error_log  /var/log/nginx/prod.org.err.log;
+
+        ssl_certificate /etc/ssl/certs/prod.org.pem;
+        ssl_certificate_key /etc/ssl/private/prod.org.key;
+
+        server_tokens  off;
+        port_in_redirect off;
+
+        location / {
+                proxy_pass https://127.0.0.1:8080;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                proxy_set_header Upgrade           $http_upgrade;
+                proxy_set_header Connection        "upgrade";
+                proxy_set_header Host              $host;
+                proxy_set_header X-Real-IP         $remote_addr;
+                proxy_set_header X-Forwarded-Proto $scheme;
+                proxy_set_header X-Forwarded-Host  $host;
+                proxy_set_header X-Forwarded-Port  $server_port;
+        }
+}
+```
+
+### HTTPS Traefik
+
+ [coop-cloud/amusewiki](https://git.coopcloud.tech/coop-cloud/amusewiki): Run amusewiki on [Co-op Cloud](https://docs.coopcloud.tech) with HTTPS Traefik.
