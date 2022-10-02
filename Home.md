@@ -3,6 +3,19 @@
  - The default username is: `amusewiki`
  - The default password is: `changeme`
 
+## Persistent Volume
+
+You should keep these directories/files as a volume/directory:
+
+ - `/var/lib/amusewiki/repo`  **git**
+ - `/var/lib/amusewiki/thumbnails`  **thumb**
+ - `/var/lib/dbconfig-common/sqlite3/amusewiki` or `/var/lib/amusewiki/sqlite.db`  **db**
+ - `/etc/nginx/sites-enabled` **web**
+
+
+The following docker-compose examples are connected as a persistent directory.
+
+
 ## docker-compose
 
 Clone the repo:
@@ -29,7 +42,7 @@ To use container with amusewiki git source and texlive-full, go to `texlive-full
 cd amusewiki-docker/texlive-full
 ```
 
-Create sqlite database and repo files for the amusewiki docker-compose stack (if you have please replace with them):
+Create sqlite database and repo files for the amusewiki docker-compose stack (if you have please [replace with them](#persistent-volume)):
 
 ```bash
 make setup-example-stack
