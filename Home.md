@@ -75,7 +75,9 @@ cp lib/testing.yml docker-compose.yml
 podman-compose up -d
 ```
 
-## Change Domain
+## Environment Variables
+
+### Change Domain
 
 The default domain is [amusewiki.localdomain](http://amusewiki.localdomain). To change it, edit this line in `lib/container.env`:
 
@@ -83,7 +85,7 @@ The default domain is [amusewiki.localdomain](http://amusewiki.localdomain). To 
 #POST_DOMAIN=localhost
 ```
 
-## Change Password
+### Change Password
 
 To change default password, edit this line in `lib/container.env`:
 
