@@ -29,7 +29,7 @@ git clone https://github.com/rojenzaman/amusewiki-docker
 
 #### ![](https://img.shields.io/docker/image-size/rojen/amusewiki/package):package
 
-To use container with official packages, go to `package.amusewiki.org` directory:
+To use container with official packages, go to `package` directory:
 
 ```bash
 cd amusewiki-docker/package
