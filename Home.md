@@ -27,7 +27,7 @@ Clone the repo:
 git clone https://github.com/rojenzaman/amusewiki-docker
 ```
 
-#### [![](https://img.shields.io/docker/image-size/rojen/amusewiki/package)](https://hub.docker.com/r/rojen/amusewiki) :package
+#### ![](https://img.shields.io/docker/image-size/rojen/amusewiki/package):package
 
 To use container with official packages, go to `package.amusewiki.org` directory:
 
@@ -35,7 +35,7 @@ To use container with official packages, go to `package.amusewiki.org` directory
 cd amusewiki-docker/package
 ```
 
-#### [![](https://img.shields.io/docker/image-size/rojen/amusewiki/texlive-base)](https://hub.docker.com/r/rojen/amusewiki) :texlive-base
+#### ![](https://img.shields.io/docker/image-size/rojen/amusewiki/texlive-base):texlive-base
 
 To use container with amusewiki git source and texlive-base, go to `texlive-base` directory:
 
@@ -43,7 +43,7 @@ To use container with amusewiki git source and texlive-base, go to `texlive-base
 cd amusewiki-docker/texlive-base
 ```
 
-#### [![](https://img.shields.io/docker/image-size/rojen/amusewiki/texlive-full)](https://hub.docker.com/r/rojen/amusewiki) :texlive-full
+#### ![](https://img.shields.io/docker/image-size/rojen/amusewiki/texlive-full):texlive-full
 
 To use container with amusewiki git source and texlive-full, go to `texlive-full` directory:
 
