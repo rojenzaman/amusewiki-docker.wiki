@@ -27,17 +27,23 @@ Clone the repo:
 git clone https://github.com/rojenzaman/amusewiki-docker
 ```
 
+#### [![](https://img.shields.io/docker/image-size/rojen/amusewiki/package)](https://hub.docker.com/r/rojen/amusewiki) :package
+
 To use container with official packages, go to `package.amusewiki.org` directory:
 
 ```bash
 cd amusewiki-docker/package
 ```
 
+#### [![](https://img.shields.io/docker/image-size/rojen/amusewiki/texlive-base)](https://hub.docker.com/r/rojen/amusewiki) :texlive-base
+
 To use container with amusewiki git source and texlive-base, go to `texlive-base` directory:
 
 ```bash
 cd amusewiki-docker/texlive-base
 ```
+
+#### [![](https://img.shields.io/docker/image-size/rojen/amusewiki/texlive-full)](https://hub.docker.com/r/rojen/amusewiki) :texlive-full
 
 To use container with amusewiki git source and texlive-full, go to `texlive-full` directory:
 
@@ -178,3 +184,8 @@ server {
 ### HTTPS Traefik
 
  [coop-cloud/amusewiki](https://git.coopcloud.tech/coop-cloud/amusewiki): Run amusewiki on [Co-op Cloud](https://docs.coopcloud.tech) with HTTPS Traefik.
+
+### Run a specific branch or older releases
+
+not added yet
+
