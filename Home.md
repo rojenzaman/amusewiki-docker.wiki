@@ -16,7 +16,7 @@ You should keep these directories/files as a volume/directory:
 The following docker-compose examples are connected as a persistent directory.
 
 
-## docker-compose
+### docker-compose
 
 Clone the repo:
 
@@ -59,7 +59,7 @@ cp lib/testing.yml docker-compose.yml
 docker-compose up -d
 ```
 
-## podman-compose (rootless)
+### podman-compose (rootless)
 If you want to run under rootless podman, please execute the following instead of above:
 
 ```bash
