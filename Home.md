@@ -1,7 +1,7 @@
 # Amusewiki Docker Usage
 
- - The default username is: `amusewiki` (change)
- - The default password is: `changeme` (change)
+ - The default username is: `amusewiki`
+ - The default password is: `changeme`
  - The default domain is: [https://amusewiki.localdomain](https://amusewiki.localdomain)
 
 To change them, read: [Environment Variables](#environment-variables)
