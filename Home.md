@@ -94,3 +94,19 @@ To change default password, edit this line in `lib/container.env`:
 #AMW_USERNAME=amusewiki
 #AMW_PASSWORD=changeme
 ```
+
+### Set workers
+
+To set workers, edit this line in `lib/container.env`:
+
+```bash
+AMW_WORKERS=5
+```
+
+### HTTPS Traefik
+
+If your container is running under Traefik, please set the variable `CONTAINER_IS_BEHIND_HTTPS_TRAEFIK` to `true` in `lib/container.env`.
+
+```bash
+#CONTAINER_IS_BEHIND_HTTPS_TRAEFIK=true
+```
