@@ -200,7 +200,6 @@ volumes:
   repo:
   thumb:
   db:
-  db-conf:
   web:
 ```
 
