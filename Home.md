@@ -168,7 +168,7 @@ server {
         port_in_redirect off;
 
         location / {
-                proxy_pass https://127.0.0.1:8080;
+                proxy_pass https://127.0.0.1:8443;
                 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
                 proxy_set_header Upgrade           $http_upgrade;
                 proxy_set_header Connection        "upgrade";
