@@ -194,7 +194,6 @@ services:
       - repo:/var/lib/amusewiki/repo
       - thumb:/var/lib/amusewiki/thumbnails
       - db:/var/lib/dbconfig-common/sqlite3/amusewiki
-      - db-conf:/var/lib/amusewiki/dbic.yaml
       - web:/etc/nginx
     env_file: lib/container.env
 volumes:
