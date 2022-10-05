@@ -181,6 +181,31 @@ server {
 }
 ```
 
+An example docker-compose.yml for reverse proxy:
+```yaml
+version: '3.4'
+services:
+  app:
+    image: rojen/amusewiki:package
+    ports:
+      -	8080:80
+      -	8443:443
+    volumes:
+      - repo:/var/lib/amusewiki/repo
+      - thumb:/var/lib/amusewiki/thumbnails
+      - db:/var/lib/dbconfig-common/sqlite3/amusewiki
+      - db-conf:/var/lib/amusewiki/dbic.yaml
+      - web:/etc/nginx
+    env_file: lib/container.env
+volumes:
+  repo:
+  thumb:
+  db:
+  db-conf:
+  web:
+```
+
+
 ### HTTPS Traefik
 
  [coop-cloud/amusewiki](https://git.coopcloud.tech/coop-cloud/amusewiki): Run amusewiki on [Co-op Cloud](https://docs.coopcloud.tech) with HTTPS Traefik.
