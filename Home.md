@@ -144,6 +144,8 @@ user amusewiki
 port 6022
 ```
 
+If you want to generate new SSH private key, set the `GENERATE_NEW_SSH_KEY` variable to `true` or mount your keys to `/var/lib/amusewiki/.ssh/id_rsa` and `/var/lib/amusewiki/.ssh/id_rsa.pub`.
+
 
 ## Examples
 
@@ -151,7 +153,7 @@ port 6022
 
 
 ```conf
-# the port to proxy is set to 8080, change it according to yourself
+# the port to proxy is set to 6080, change it according to yourself
 
 server {
 	listen X.X.X.X:80;
@@ -165,7 +167,7 @@ server {
         port_in_redirect off;
 
 	location / {
-		proxy_pass http://127.0.0.1:8080;
+		proxy_pass http://127.0.0.1:6080;
                 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
                 proxy_set_header Upgrade           $http_upgrade;
                 proxy_set_header Connection        "upgrade";
@@ -192,7 +194,7 @@ server {
         port_in_redirect off;
 
         location / {
-                proxy_pass https://127.0.0.1:8443;
+                proxy_pass https://127.0.0.1:6443;
                 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
                 proxy_set_header Upgrade           $http_upgrade;
                 proxy_set_header Connection        "upgrade";
@@ -212,8 +214,9 @@ services:
   app:
     image: rojen/amusewiki:package
     ports:
-      -	8080:80
-      -	8443:443
+      -	'6080:80'
+      -	'6443:443'
+      #- '6022:22'
     volumes:
       - repo:/var/lib/amusewiki/repo
       - thumb:/var/lib/amusewiki/thumbnails
