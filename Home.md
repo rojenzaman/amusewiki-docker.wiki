@@ -120,6 +120,30 @@ If your container is running under Traefik, please set the variable `CONTAINER_I
 #CONTAINER_IS_BEHIND_HTTPS_TRAEFIK=true
 ```
 
+### Set SSH Public Key
+
+To set SSH public key, edit this line in `lib/container.env`:
+
+```bash
+#HOST_SSH_PUBLIC_KEY=
+```
+
+Expose port `22`:
+
+```yaml
+ports:
+  - '6022:22'
+```
+
+Define the amusewiki container address to the ssh configuration `~/.ssh/config`:
+
+```conf
+host amusewiki.localdomain
+hostname 127.0.0.1
+user amusewiki
+port 6022
+```
+
 
 ## Examples
 
