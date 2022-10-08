@@ -140,6 +140,7 @@ Define the amusewiki container address to the ssh configuration `~/.ssh/config`:
 ```conf
 host amusewiki.localdomain
 hostname 127.0.0.1
+StrictHostKeyChecking no
 user amusewiki
 port 6022
 ```
