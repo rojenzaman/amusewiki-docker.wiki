@@ -152,6 +152,10 @@ port 6022
 If you want to generate new SSH private key, set the `GENERATE_NEW_SSH_KEY` variable to `true` or mount your keys to `/var/lib/amusewiki/.ssh/id_rsa` and `/var/lib/amusewiki/.ssh/id_rsa.pub`.
 
 
+### AMUSEWIKI_SWITCH_BRANCH
+
+not added yet
+
 ## Examples
 
 ### NGINX Reverse Proxy
