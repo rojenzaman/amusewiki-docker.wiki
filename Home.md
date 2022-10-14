@@ -112,6 +112,10 @@ To set workers, edit this line in `lib/container.env`:
 AMW_WORKERS=5
 ```
 
+### AMW_NPROC
+
+not added yet
+
 ### HTTPS Traefik
 
 If your container is running under Traefik, please set the variable `CONTAINER_IS_BEHIND_HTTPS_TRAEFIK` to `true` in `lib/container.env`.
