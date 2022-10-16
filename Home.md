@@ -12,6 +12,7 @@ You should keep these directories/files as a volume/directory:
 
  - `/var/lib/amusewiki/repo`  **git**
  - `/var/lib/amusewiki/thumbnails`  **thumb**
+ - `/var/lib/amusewiki/staging` **staging**
  - `/var/lib/dbconfig-common/sqlite3/amusewiki` or `/var/lib/amusewiki/sqlite.db`  **db**
  - `/etc/nginx/sites-enabled` **web**
 
@@ -244,6 +245,7 @@ services:
     volumes:
       - repo:/var/lib/amusewiki/repo
       - thumb:/var/lib/amusewiki/thumbnails
+      - staging:/var/lib/amusewiki/staging
       - db:/var/lib/dbconfig-common/sqlite3/amusewiki
       - web:/etc/nginx
     env_file: lib/container.env
