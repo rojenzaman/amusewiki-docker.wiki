@@ -172,6 +172,10 @@ If you want to generate new SSH private key, set the `GENERATE_NEW_SSH_KEY` vari
 
 not added yet
 
+### CREATE_MISSING_STAGING_FILES
+
+not added yet
+
 ## Examples
 
 ### NGINX Reverse Proxy
