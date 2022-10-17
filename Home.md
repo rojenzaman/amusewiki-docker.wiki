@@ -13,9 +13,10 @@ You should keep these directories/files as a volume/directory:
  - `/var/lib/amusewiki/repo`  **git**
  - `/var/lib/amusewiki/thumbnails`  **thumb**
  - `/var/lib/amusewiki/staging` **staging**
- - `/var/lib/dbconfig-common/sqlite3/amusewiki` or `/var/lib/amusewiki/sqlite.db`  **db**
+ - Depending on the database path:
+   - `/var/lib/dbconfig-common/sqlite3/amusewiki` **db** (for debian package installation)
+   - `/var/lib/amusewiki/sqlite.db` **db** and `/var/lib/amusewiki/dbic.yaml`  **db-conf** (for git installation)
  - `/etc/nginx/sites-enabled` **web**
-
 
 The following docker-compose examples are connected as a persistent directory.
 
