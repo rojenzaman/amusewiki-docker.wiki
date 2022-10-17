@@ -20,7 +20,6 @@ You should keep these directories/files as a volume/directory:
 
 The following docker-compose examples are connected as a persistent directory.
 
-
 ### docker-compose
 
 Clone the repo:
@@ -35,6 +34,14 @@ To use container with official packages, go to `package` directory:
 
 ```bash
 cd amusewiki-docker/package
+```
+
+#### ![](https://img.shields.io/docker/image-size/rojen/amusewiki/texlive-minimal):texlive-minimal
+
+To use container with amusewiki git source and texlive-minimal, go to `texlive-minimal` directory:
+
+```bash
+cd amusewiki-docker/texlive-minimal
 ```
 
 #### ![](https://img.shields.io/docker/image-size/rojen/amusewiki/texlive-base):texlive-base
@@ -88,20 +95,7 @@ podman-compose up -d
 
 ## Environment Variables
 
-| Name | Required | Description
-|---|---|---
-| `POST_DOMAIN` | No | Change domain
-| `CONTAINER_IS_BEHIND_HTTPS_TRAEFIK` | No | Setting this to `true` will enable HTTPS Traefik support
-| `AMW_WORKERS` | No | Specify number of process set by script/init-fcgi.pl
-| `AMW_NPROC` | No | Specify number of perl-fcgi process
-| `CHANGE_PASSWORD_BEFORE_RUN` | No | Setting this to `true` will enable password changing
-| `AMW_USERNAME` | No | Set username
-| `AMW_PASSWORD` | No | Set password
-| `HOST_SSH_PUBLIC_KEY` | No | Authorize host ssh public key
-| `GENERATE_NEW_SSH_KEY` | No | Setting thist to `true` will crate new ssh key
-| `NGX_PREFIX` | No | `amusewikidebian` or `amusewiki`
-| `AMUSEWIKI_SWITCH_BRANCH` | No | Switch to given branch before run (*texlive-base*, *texlive-full* only)
-
+Check table at: [README.md#environment-variables](https://github.com/rojenzaman/amusewiki-docker#environment-variables)
 
 ### Change Domain
 
@@ -131,7 +125,7 @@ AMW_WORKERS=5
 
 ### AMW_NPROC
 
-not added yet
+add text here
 
 ### HTTPS Traefik
 
@@ -168,19 +162,17 @@ port 6022
 
 If you want to generate new SSH private key, set the `GENERATE_NEW_SSH_KEY` variable to `true` or mount your keys to `/var/lib/amusewiki/.ssh/id_rsa` and `/var/lib/amusewiki/.ssh/id_rsa.pub`.
 
-
 ### AMUSEWIKI_SWITCH_BRANCH
 
-not added yet
+add text here
 
 ### CREATE_MISSING_STAGING_FILES
 
-not added yet
+add text here
 
 ## Examples
 
 ### NGINX Reverse Proxy
-
 
 ```conf
 # the port to proxy is set to 6080, change it according to yourself
@@ -246,7 +238,7 @@ services:
     ports:
       -	'6080:80'
       -	'6443:443'
-      #- '6022:22'
+      - '6022:22'
     volumes:
       - repo:/var/lib/amusewiki/repo
       - thumb:/var/lib/amusewiki/thumbnails
@@ -261,22 +253,13 @@ volumes:
   web:
 ```
 
-
 ### HTTPS Traefik
 
  [coop-cloud/amusewiki](https://git.coopcloud.tech/coop-cloud/amusewiki): Run amusewiki on [Co-op Cloud](https://docs.coopcloud.tech) with HTTPS Traefik.
 
 ### Play with Docker
 
-Quickly deploy a demo on [Play with Docker](https://labs.play-with-docker.com/?stack=https://gist.github.com/rojenzaman/c6bd978a3dca9a90661baba96186c46d/raw/05683239655b2f46d462c117f9ed8c00cc34246c/stack.yml&stack_name=amusewiki)
-
-[![Try in PWD](https://raw.githubusercontent.com/play-with-docker/stacks/master/assets/images/button.png)](https://labs.play-with-docker.com/?stack=https://gist.github.com/rojenzaman/c6bd978a3dca9a90661baba96186c46d/raw/05683239655b2f46d462c117f9ed8c00cc34246c/stack.yml&stack_name=amusewiki)
-
-Click the button above then click **start**, wait for it to deploy. Then click **80**.
-
- - The default username is: `amusewiki`
- - The default password is: `changeme`
-
+Check: [pwd/README.md](https://github.com/rojenzaman/amusewiki-docker/tree/master/_testing/pwd#readme)
 
 ### Run a specific branch or older releases
 
