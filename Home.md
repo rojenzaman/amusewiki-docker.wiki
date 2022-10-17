@@ -14,8 +14,8 @@ You should keep these directories/files as a volume/directory:
  - `/var/lib/amusewiki/thumbnails`  **thumb**
  - `/var/lib/amusewiki/staging` **staging**
  - Depending on the database path:
-   - `/var/lib/dbconfig-common/sqlite3/amusewiki` **db** (for debian package installation)
-   - `/var/lib/amusewiki/sqlite.db` **db** and `/var/lib/amusewiki/dbic.yaml`  **db-conf** (for git installation)
+   - Mount as volume`/var/lib/dbconfig-common/sqlite3/amusewiki` **db** (*package*)
+   - Mount as persistent volume: `/var/lib/amusewiki/sqlite.db` **db** and `/var/lib/amusewiki/dbic.yaml`  **db-conf** (*texlive-minimal*, *texlive-base*, *texlive-full*)
  - `/etc/nginx/sites-enabled` **web**
 
 The following docker-compose examples are connected as a persistent directory.
