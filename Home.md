@@ -249,6 +249,7 @@ services:
 volumes:
   repo:
   thumb:
+  staging:
   db:
   web:
 ```
