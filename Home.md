@@ -121,10 +121,6 @@ To set workers, edit this line in `lib/container.env`:
 AMW_WORKERS=5
 ```
 
-### AMW_NPROC
-
-add text here
-
 ### HTTPS Traefik
 
 If your container is running under Traefik, please set the variable `CONTAINER_IS_BEHIND_HTTPS_TRAEFIK` to `true` in `lib/container.env`.
@@ -160,15 +156,21 @@ port 6022
 
 If you want to generate new SSH private key, set the `GENERATE_NEW_SSH_KEY` variable to `true` or mount your keys to `/var/lib/amusewiki/.ssh/id_rsa` and `/var/lib/amusewiki/.ssh/id_rsa.pub`.
 
-### AMUSEWIKI_SWITCH_BRANCH
+### Other Variables
+
+#### AMW_NPROC
 
 add text here
 
-### CREATE_MISSING_STAGING_FILES
+#### AMUSEWIKI_SWITCH_BRANCH
 
 add text here
 
-### AMW_SQLITE_PATH
+#### CREATE_MISSING_STAGING_FILES
+
+add text here
+
+#### AMW_SQLITE_PATH
 
 add text here
 
