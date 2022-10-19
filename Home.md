@@ -13,9 +13,7 @@ You should keep these directories/files as a volume/directory:
  - `/var/lib/amusewiki/repo`  **git**
  - `/var/lib/amusewiki/thumbnails`  **thumb**
  - `/var/lib/amusewiki/staging` **staging**
- - Depending on the database path:
-   - Mount as volume`/var/lib/dbconfig-common/sqlite3/amusewiki` **db** (*package*)
-   - Mount as persistent volume: `/var/lib/amusewiki/sqlite.db` **db** and `/var/lib/amusewiki/dbic.yaml`  **db-conf** (*texlive-minimal*, *texlive-base*, *texlive-full*)
+ - `/var/lib/dbconfig-common/sqlite3/amusewiki` **db**
  - `/etc/nginx/sites-enabled` **web**
 
 The following docker-compose examples are connected as a persistent directory.
@@ -167,6 +165,10 @@ If you want to generate new SSH private key, set the `GENERATE_NEW_SSH_KEY` vari
 add text here
 
 ### CREATE_MISSING_STAGING_FILES
+
+add text here
+
+### AMW_SQLITE_PATH
 
 add text here
 
